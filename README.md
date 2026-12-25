@@ -29,14 +29,14 @@ Normal to-do lists get boring fast. This one has a level bar.
 | **Sibyl Scanner** | A coefficient that climbs when you miss days |
 | **The System** | A countdown to midnight. Clear one quest or lose the streak |
 
-You can switch any time and your progress stays the same.
+You can switch anytime, your progress stays the same.
 
 ![The other four looks](docs/skins.svg)
 <sub>Elite Classroom, Ego Striker, Shinigami Notebook and Sibyl Scanner.</sub>
 
 ## Your data
 
-Everything is saved in your own browser. Nothing is sent to a server, but it also means your progress doesn't follow you to another device, and clearing your browser data deletes it.
+Everything is saved in your own browser. Nothing is sent to a server, but that also means your progress doesn't follow you to another device, and clearing your browser data will delete it.
 
 ## Run it yourself
 
@@ -44,11 +44,11 @@ Everything is saved in your own browser. Nothing is sent to a server, but it als
 git clone https://github.com/vishesh-techy/ascension-arc.git
 ```
 
-Then double-click `index.html`. The whole app is that one file: plain HTML, CSS and JavaScript, no build step. Only the fonts come from the internet (Google Fonts).
+Then double-click `index.html`. The whole app is just that one file. Plain HTML, CSS and JavaScript, no build step. Only the fonts come from the internet (Google Fonts).
 
 ## Good to know
 
-- **AI-assisted:** built with Claude. It started as a Claude artifact, so there's some code in there for saving to a Claude account. It does nothing outside Claude.
+- **AI-assisted:** built with AI assistance.
 - **Fan-made:** the looks are inspired by anime. No official art, logos or characters are used, and it isn't affiliated with any series or studio.
 - MIT license, for the code.
 
