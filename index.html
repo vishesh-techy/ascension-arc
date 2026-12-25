@@ -613,7 +613,7 @@ function flush(){
   chains[id]=(chains[id]||Promise.resolve()).then(()=>data?ref.set(data):ref.delete()).then(()=>{if(!dirty.size)setSave('saved')}).catch(()=>{setSave('error');dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,4000)});
  }
 }
-function setSave(st){S.state=st;const m={connecting:['','Connecting to your save…'],saving:['','Saving…'],saved:['ok','Saved to your Claude account'],local:['',window.claude?'Saved on this device only (sign in to sync)':'Saved on this device'],error:['bad','Could not save. Retrying in a few seconds.']}[st];
+function setSave(st){S.state=st;const m={connecting:['','Connecting to your save…'],saving:['','Saving…'],saved:['ok','Saved to your account'],local:['','Saved on this device'],error:['bad','Could not save. Retrying in a few seconds.']}[st];
  $('#save').innerHTML=`<i class="dot ${m[0]}"></i>${esc(m[1])}`}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 
@@ -622,7 +622,6 @@ async function boot(){
  if(local&&local.p){adopt(local.p,local.quests||[]);demo=false}else{const s=sampleState();adopt(s.p,s.quests);s.pre.forEach(i=>applyComplete(quests[i],true));demo=true}
  render();
  let db=null,user=null;
- try{if(window.claude&&window.claude.use){[db,user]=await withTimeout(Promise.all([window.claude.use('db'),window.claude.use('user')]),15000)}}catch(e){}
  if(db&&user){
   try{
    const id=await withTimeout(user.id(),10000);
@@ -888,14 +887,14 @@ function drawIcon(){
  return c.toDataURL('image/png');
 }
 async function desktopSetup(){
- let d=null;try{if(window.claude&&window.claude.use)d=await window.claude.use('desktop')}catch(e){}
+ let d=null;
  if(!d)return;
  const inApp=!!(d.app&&d.app.dock);
  if(inApp){try{d.app.dock.setIcon(drawIcon()).catch(()=>{})}catch(e){}}
  const ins=d.install,btn=$('#appBtn');if(!ins||!btn)return;
  const offer=st=>{
   if(st==='opened'||st==='cancelled')return;
-  if(st==='failed'){toast('The install did not finish. Try again, or use "Install as app" in this page\'s menu in Claude.');return}
+  if(st==='failed'){toast('The install did not finish. Try again.');return}
   const open=st==='installed'&&!inApp&&typeof ins.open==='function';
   if(open||st==='available'){btn.hidden=false;btn.textContent=open?'Open app':'Install app';
    btn.onclick=()=>{ins[open?'open':'request']().then(offer,()=>{})}}
